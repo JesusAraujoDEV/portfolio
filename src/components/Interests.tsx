@@ -6,6 +6,7 @@ import QuickFacts from "@/components/QuickFacts";
 import NowPlaying from "@/components/NowPlaying";
 import FandomPile from "@/components/FandomPile";
 import { useT } from "@/components/LocaleProvider";
+import IslandStop from "@/components/IslandStop";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const container = {
@@ -25,7 +26,7 @@ export default function Interests() {
   const introY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
-    <section id="gustos" className="overflow-x-clip px-6 py-28 md:px-12 md:py-40">
+    <section id="gustos" className="relative overflow-x-clip px-6 pt-28 pb-[44vh] md:px-12 md:pt-40">
       <div className="mx-auto max-w-6xl">
         <div ref={introRef}>
           <motion.div
@@ -65,6 +66,8 @@ export default function Interests() {
         <QuickFacts />
         <NowPlaying />
       </div>
+
+      <IslandStop variant={3} align="right" />
     </section>
   );
 }

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" fill="none">
+  <title>Lighthouse island</title>
+  <defs>
+    <linearGradient id="i2Sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d896"/>
+      <stop offset="1" stop-color="#d9a955"/>
+    </linearGradient>
+    <linearGradient id="i2Rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f8577"/>
+      <stop offset="1" stop-color="#5f574b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- landmass with a rocky headland -->
+  <path d="M30 270 C 90 214 180 196 260 196 C 350 196 440 214 490 270 Z" fill="url(#i2Sand)"/>
+  <path d="M300 210 C 340 168 380 160 410 168 C 400 208 360 218 320 214 Z" fill="url(#i2Rock)"/>
+
+  <!-- lighthouse on the rock -->
+  <g>
+    <path d="M348 200 L 340 96 L 380 96 L 372 200 Z" fill="#f4efe6" stroke="#cbbfa8" stroke-width="1.5"/>
+    <!-- red stripes -->
+    <path d="M345 168 L 375 168 L 373.5 148 L 346.5 148 Z" fill="#c5342b"/>
+    <path d="M343 136 L 377 136 L 375.5 116 L 344.5 116 Z" fill="#c5342b"/>
+    <!-- gallery + lantern room -->
+    <rect x="334" y="86" width="52" height="12" rx="2" fill="#3a3a3a"/>
+    <rect x="346" y="62" width="28" height="26" rx="3" fill="#2f8f83"/>
+    <path d="M344 62 L 360 42 L 376 62 Z" fill="#3a3a3a"/>
+    <circle cx="360" cy="54" r="6" fill="#ffd24a"/>
+    <!-- beam of light -->
+    <path d="M366 52 L 470 24 L 470 84 Z" fill="#ffe08a" opacity="0.35"/>
+  </g>
+
+  <!-- a couple of palms + shrubs on the sandy side -->
+  <g>
+    <path d="M120 270 C 112 226 108 200 118 178" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <g fill="#2f9a5d">
+      <path d="M118 178 C 82 160 60 164 48 178 C 74 172 96 174 118 182 Z"/>
+      <path d="M118 178 C 154 160 178 164 190 178 C 162 172 140 174 118 182 Z"/>
+      <path d="M118 176 C 98 142 84 126 68 122 C 92 138 108 156 120 180 Z"/>
+      <path d="M118 176 C 138 142 156 128 172 124 C 146 138 130 156 120 180 Z"/>
+    </g>
+    <path d="M200 270 C 196 240 200 224 214 214 C 228 224 232 240 228 270 Z" fill="#3fae72"/>
+    <path d="M240 270 C 238 250 242 238 252 232 C 262 238 266 250 264 270 Z" fill="#2f9a5d"/>
+  </g>
+</svg>

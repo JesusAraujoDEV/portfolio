@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import { useLocale, useT } from "@/components/LocaleProvider";
 import { experience } from "@/lib/experience";
+import IslandStop from "@/components/IslandStop";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const timelineItem = {
@@ -27,13 +28,15 @@ export default function Experience() {
       ref={sectionRef}
       id="experience"
       style={{ y: exitY, opacity: exitOpacity }}
-      className="overflow-x-clip px-6 py-28 will-change-transform md:px-12 md:py-40"
+      className="relative overflow-x-clip px-6 pt-28 pb-[46vh] will-change-transform md:px-12 md:pt-40"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
+            <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">
+              <span aria-hidden className="text-accent">⚓</span>
               {t.experience.eyebrow}
+              <span className="text-accent/70">· {t.journey.landfall}</span>
             </span>
             <h2 className="mt-4 max-w-xl text-4xl leading-[0.95] tracking-tight break-words md:text-6xl">
               {t.experience.heading}
@@ -77,6 +80,8 @@ export default function Experience() {
           ))}
         </div>
       </div>
+
+      <IslandStop variant={1} align="left" />
     </motion.section>
   );
 }

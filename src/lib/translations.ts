@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 const es = {
     nav: { about: "Sobre mí", experience: "Experiencia", projects: "Proyectos", gustos: "Mis gustos", contact: "Contacto" },
+    journey: { landfall: "Primera isla", harbor: "Puerto final" },
     cursor: { go: "IR", view: "VER", viewRepo: "VER REPO", viewLive: "VER SITIO", write: "ESCRIBIR" },
     hero: {
       pitchBefore:
@@ -57,6 +58,7 @@ const es = {
 
 const en: typeof es = {
     nav: { about: "About", experience: "Experience", projects: "Projects", gustos: "Things I like", contact: "Contact" },
+    journey: { landfall: "First island", harbor: "Final harbor" },
     cursor: { go: "GO", view: "VIEW", viewRepo: "VIEW REPO", viewLive: "VIEW SITE", write: "WRITE" },
     hero: {
       pitchBefore:
@@ -111,6 +113,7 @@ const en: typeof es = {
 
 const de: typeof es = {
     nav: { about: "Über mich", experience: "Erfahrung", projects: "Projekte", gustos: "Meine Interessen", contact: "Kontakt" },
+    journey: { landfall: "Erste Insel", harbor: "Letzter Hafen" },
     cursor: { go: "LOS", view: "ANSEHEN", viewRepo: "REPO ANSEHEN", viewLive: "SEITE ANSEHEN", write: "SCHREIBEN" },
     hero: {
       pitchBefore:

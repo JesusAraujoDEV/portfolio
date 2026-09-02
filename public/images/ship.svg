@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" fill="none">
+  <title>Tall sailing ship</title>
+  <defs>
+    <linearGradient id="sHull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b4a24"/>
+      <stop offset="0.55" stop-color="#5c3417"/>
+      <stop offset="1" stop-color="#3e2210"/>
+    </linearGradient>
+    <linearGradient id="sSail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6e6"/>
+      <stop offset="1" stop-color="#e7d3ac"/>
+    </linearGradient>
+    <linearGradient id="sSailShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6e9c8"/>
+      <stop offset="1" stop-color="#d8bf90"/>
+    </linearGradient>
+    <linearGradient id="sTrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b23c"/>
+      <stop offset="1" stop-color="#c07d1e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- masts -->
+  <g stroke="#4a2b13" stroke-linecap="round">
+    <line x1="140" y1="250" x2="140" y2="40" stroke-width="7"/>
+    <line x1="215" y1="255" x2="215" y2="18" stroke-width="8"/>
+    <line x1="288" y1="250" x2="288" y2="52" stroke-width="7"/>
+  </g>
+
+  <!-- rigging -->
+  <g stroke="#2f1c0d" stroke-width="1.4" opacity="0.5">
+    <line x1="215" y1="30" x2="110" y2="235"/>
+    <line x1="215" y1="30" x2="320" y2="235"/>
+    <line x1="140" y1="52" x2="70" y2="230"/>
+    <line x1="288" y1="60" x2="355" y2="232"/>
+  </g>
+
+  <!-- main sails (billowing to the right, catching wind) -->
+  <g>
+    <path d="M140 62 C 205 78 205 118 140 132 Z" fill="url(#sSailShade)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M140 140 C 212 158 212 205 140 224 Z" fill="url(#sSail)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M215 40 C 296 58 296 104 215 120 Z" fill="url(#sSail)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M215 128 C 305 150 305 205 215 228 Z" fill="url(#sSailShade)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M288 72 C 352 88 352 126 288 140 Z" fill="url(#sSailShade)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M288 148 C 356 166 356 208 288 224 Z" fill="url(#sSail)" stroke="#c9ad74" stroke-width="1.5"/>
+    <path d="M215 150 C 285 168 285 196 215 210" fill="none" stroke="#c5342b" stroke-width="6" opacity="0.85"/>
+  </g>
+
+  <!-- yardarms -->
+  <g stroke="#4a2b13" stroke-width="4" stroke-linecap="round">
+    <line x1="132" y1="62" x2="152" y2="62"/>
+    <line x1="132" y1="140" x2="152" y2="140"/>
+    <line x1="206" y1="40" x2="226" y2="40"/>
+    <line x1="205" y1="128" x2="228" y2="128"/>
+    <line x1="280" y1="72" x2="298" y2="72"/>
+    <line x1="280" y1="148" x2="298" y2="148"/>
+  </g>
+
+  <!-- crow's nest + flags -->
+  <ellipse cx="215" cy="20" rx="10" ry="5" fill="#5c3417"/>
+  <path d="M215 12 L 215 -2 L 250 3 L 215 8 Z" fill="#c5342b"/>
+  <path d="M140 40 L 140 30 L 166 34 L 140 38 Z" fill="#e8b23c"/>
+  <path d="M288 52 L 288 42 L 312 46 L 288 50 Z" fill="#2f8f83"/>
+
+  <!-- hull -->
+  <path d="M60 246 L 360 246 L 335 300 C 320 316 300 322 270 322 L 150 322 C 120 322 100 316 85 300 Z"
+        fill="url(#sHull)" stroke="#2f1c0d" stroke-width="2"/>
+  <path d="M66 258 L 354 258" stroke="url(#sTrim)" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#241206">
+    <rect x="110" y="272" width="16" height="16" rx="3"/>
+    <rect x="150" y="274" width="16" height="16" rx="3"/>
+    <rect x="190" y="275" width="16" height="16" rx="3"/>
+    <rect x="230" y="275" width="16" height="16" rx="3"/>
+    <rect x="270" y="274" width="16" height="16" rx="3"/>
+    <rect x="308" y="272" width="16" height="16" rx="3"/>
+  </g>
+  <line x1="360" y1="250" x2="405" y2="236" stroke="#4a2b13" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 246 L 60 214 C 60 208 64 204 70 204 L 92 204 C 98 204 102 208 102 214 L 102 246 Z"
+        fill="#6a3f1f" stroke="#2f1c0d" stroke-width="2"/>
+</svg>

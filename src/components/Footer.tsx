@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import { useT } from "@/components/LocaleProvider";
+import IslandStop from "@/components/IslandStop";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const navContainer = {
@@ -29,12 +30,13 @@ export default function Footer() {
   const t = useT();
 
   return (
-    <footer id="contact" className="border-t border-foreground/10 px-6 py-16 md:px-12">
+    <footer id="contact" className="relative overflow-x-clip border-t border-foreground/10 px-6 pt-16 pb-[42vh] md:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
+            <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">
               {t.footer.eyebrow}
+              <span className="text-accent/70">· {t.journey.harbor}</span>
             </span>
             <h2 className="mt-4 max-w-lg text-4xl leading-[0.95] tracking-tight break-words md:text-5xl">
               {t.footer.heading}
@@ -74,6 +76,8 @@ export default function Footer() {
           © {new Date().getFullYear()} Jesús Araujo — Valencia, Venezuela.
         </p>
       </div>
+
+      <IslandStop variant={4} align="right" />
     </footer>
   );
 }

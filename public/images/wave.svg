@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" preserveAspectRatio="none" fill="none">
+  <title>Ocean wave band</title>
+  <path d="M0 40 C 100 12 200 12 300 40 C 400 68 500 68 600 40 C 700 12 800 12 900 40 C 1000 68 1100 68 1200 40 L 1200 120 L 0 120 Z" fill="currentColor"/>
+  <path d="M0 40 C 100 12 200 12 300 40 C 400 68 500 68 600 40 C 700 12 800 12 900 40 C 1000 68 1100 68 1200 40"
+        fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35"/>
+</svg>

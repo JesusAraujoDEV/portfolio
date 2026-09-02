@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" fill="none">
+  <title>Cove island</title>
+  <defs>
+    <linearGradient id="i4Sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dfa0"/>
+      <stop offset="1" stop-color="#dda856"/>
+    </linearGradient>
+  </defs>
+
+  <!-- two small landmasses forming a cove -->
+  <path d="M20 258 C 70 214 140 200 200 204 C 170 232 120 250 60 258 Z" fill="url(#i4Sand)"/>
+  <path d="M500 258 C 450 210 370 196 300 202 C 340 232 400 250 470 258 Z" fill="url(#i4Sand)"/>
+  <path d="M60 210 C 100 190 150 190 178 206 C 150 214 96 214 60 210 Z" fill="#2f9a5d"/>
+  <path d="M340 208 C 380 188 430 190 462 208 C 430 216 372 216 340 208 Z" fill="#2f9a5d"/>
+
+  <!-- left palm -->
+  <g>
+    <path d="M104 214 C 98 184 96 166 104 150" stroke="#7a4d24" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <g fill="#3fae72">
+      <path d="M104 150 C 72 134 52 138 42 150 C 66 144 86 146 104 154 Z"/>
+      <path d="M104 150 C 136 134 156 138 166 150 C 142 144 122 146 104 154 Z"/>
+      <path d="M104 148 C 88 118 76 104 62 100 C 82 116 96 132 106 152 Z"/>
+      <path d="M104 148 C 120 118 134 106 148 102 C 128 116 114 132 106 152 Z"/>
+    </g>
+    <circle cx="98" cy="158" r="4" fill="#7a4d24"/>
+    <circle cx="112" cy="160" r="4" fill="#7a4d24"/>
+  </g>
+
+  <!-- right palm -->
+  <g>
+    <path d="M410 212 C 418 182 420 164 412 148" stroke="#7a4d24" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <g fill="#3fae72">
+      <path d="M412 148 C 380 132 360 136 350 148 C 374 142 394 144 412 152 Z"/>
+      <path d="M412 148 C 444 132 464 136 474 148 C 450 142 430 144 412 152 Z"/>
+      <path d="M412 146 C 396 116 384 102 370 98 C 390 114 404 130 414 150 Z"/>
+      <path d="M412 146 C 428 116 442 104 456 100 C 436 114 422 130 414 150 Z"/>
+    </g>
+    <circle cx="406" cy="156" r="4" fill="#7a4d24"/>
+    <circle cx="420" cy="158" r="4" fill="#7a4d24"/>
+  </g>
+
+  <!-- floating buoy anchored in the cove -->
+  <g>
+    <ellipse cx="260" cy="256" rx="18" ry="6" fill="#c5342b" opacity="0.25"/>
+    <circle cx="260" cy="244" r="12" fill="#c5342b" stroke="#f4efe6" stroke-width="3"/>
+    <line x1="260" y1="232" x2="260" y2="224" stroke="#4a2b13" stroke-width="3"/>
+    <circle cx="260" cy="222" r="3" fill="#e8b23c"/>
+  </g>
+</svg>

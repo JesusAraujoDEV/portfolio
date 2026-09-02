@@ -4,12 +4,13 @@ import ProjectCase from "@/components/ProjectCase";
 import Reveal from "@/components/Reveal";
 import { useT } from "@/components/LocaleProvider";
 import { projects } from "@/lib/projects";
+import IslandStop from "@/components/IslandStop";
 
 export default function Projects() {
   const t = useT();
 
   return (
-    <section id="projects" className="px-6 py-28 md:px-12 md:py-40">
+    <section id="projects" className="relative px-6 pt-28 pb-[44vh] md:px-12 md:pt-40">
       <Reveal>
         <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
           {t.projects.eyebrow}
@@ -24,6 +25,8 @@ export default function Projects() {
           <ProjectCase key={project.name} project={project} index={index} />
         ))}
       </div>
+
+      <IslandStop variant={2} align="center" />
     </section>
   );
 }

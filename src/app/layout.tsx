@@ -5,6 +5,7 @@ import CustomCursor from "@/components/CustomCursor";
 import { LightboxProvider } from "@/components/LightboxProvider";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import Atmosphere from "@/components/Atmosphere";
+import ShipJourney from "@/components/ShipJourney";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <Atmosphere />
+        <ShipJourney />
         <CustomCursor />
         <LocaleProvider>
           <LightboxProvider>{children}</LightboxProvider>

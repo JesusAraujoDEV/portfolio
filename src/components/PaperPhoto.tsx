@@ -32,7 +32,7 @@ export default function PaperPhoto({
         className="h-full w-full object-contain"
         style={{
           transform: `rotate(${rotate}deg)`,
-          filter: "drop-shadow(6px 6px 0px var(--foreground))",
+          filter: "drop-shadow(8px 8px 0px var(--foreground))",
         }}
       />
     </button>

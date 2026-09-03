@@ -60,7 +60,7 @@ export default function FandomPile() {
   };
 
   const Poster = ({ item }: { item: FandomItem }) => (
-    <div className={`group block overflow-hidden border border-foreground/15 ${item.aspect}`}>
+    <div className={`group block overflow-hidden border-2 border-foreground ${item.aspect}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={item.src}

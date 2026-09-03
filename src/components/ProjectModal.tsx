@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Shot from "@/components/Shot";
 import { useLocale, useT } from "@/components/LocaleProvider";
+import { DURATION, EASE } from "@/lib/motion";
 import type { Project } from "@/lib/projects";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const { locale } = useLocale();
   const t = useT();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!project) return;
@@ -31,6 +31,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: DURATION.fast, ease: EASE }}
           onClick={onClose}
           className="fixed inset-0 z-[1000] flex items-center justify-center bg-foreground/95 p-4 backdrop-blur-sm md:p-8"
         >
@@ -38,13 +39,13 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
             role="dialog"
             aria-modal="true"
             aria-label={project.name}
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EASE }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: DURATION.base, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            style={{ boxShadow: "10px 10px 0 0 var(--foreground)" }}
-            className="relative max-h-[85vh] w-full max-w-4xl overflow-y-auto border-2 border-foreground/80 bg-paper p-6 md:p-10"
+            style={{ boxShadow: "12px 12px 0 0 var(--foreground)" }}
+            className="relative max-h-[85vh] w-full max-w-4xl overflow-y-auto border-[3px] border-foreground bg-paper p-6 md:p-10"
           >
             <button
               type="button"
@@ -60,7 +61,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                 <span className="font-mono text-xs uppercase tracking-widest text-muted">
                   {project.year} · {project.role[locale]}
                 </span>
-                <h3 className="mt-2 text-3xl leading-[0.95] tracking-tight md:text-4xl">{project.name}</h3>
+                <h3 className="mt-2 text-4xl font-bold uppercase leading-[0.9] tracking-[-0.03em] md:text-5xl">{project.name}</h3>
                 <p className="mt-5 max-w-xl text-foreground/80">{project.description[locale]}</p>
 
                 {project.images && project.images.length > 0 && (
@@ -82,7 +83,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                 )}
               </div>
 
-              <div className="flex flex-col gap-6 border-t border-foreground/15 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+              <div className="flex flex-col gap-6 border-t-2 border-foreground/40 pt-6 md:border-t-0 md:border-l-2 md:pt-0 md:pl-8">
                 <dl className="flex flex-col gap-4 font-mono text-xs uppercase tracking-widest">
                   <div>
                     <dt className="text-muted">{t.projects.yearLabel}</dt>

@@ -45,7 +45,7 @@ export default function Projects() {
     <section id="projects" className="px-6 py-28 md:px-12 md:py-40">
       <Reveal>
         <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">{t.projects.eyebrow}</span>
-        <h2 className="mt-4 max-w-xl text-4xl leading-[0.95] tracking-tight break-words md:text-6xl">
+        <h2 className="mt-4 max-w-xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.03em] break-words md:text-7xl">
           {t.projects.heading}
         </h2>
       </Reveal>
@@ -56,7 +56,7 @@ export default function Projects() {
           dragConstraints, same pattern as the FandomPile "mis gustos" drag. */}
       <div
         ref={containerRef}
-        className="relative mt-12 hidden aspect-[16/10] w-full overflow-hidden border-2 border-foreground/80 sm:block lg:aspect-[16/9]"
+        className="relative mt-12 hidden aspect-[16/10] w-full overflow-hidden border-[3px] border-foreground sm:block lg:aspect-[16/9]"
       >
         {order.map((project, i) => (
           <ProjectPanel
@@ -83,8 +83,8 @@ export default function Projects() {
               onClick={() => setActive(project)}
               data-cursor={t.cursor.view}
               aria-label={`${t.cursor.view} ${project.name}`}
-              className="relative block aspect-[4/3] w-full overflow-hidden border-2 border-foreground/80 bg-paper text-left"
-              style={{ boxShadow: "6px 6px 0 0 var(--foreground)" }}
+              className="relative block aspect-[4/3] w-full overflow-hidden border-[3px] border-foreground bg-paper text-left"
+              style={{ boxShadow: "8px 8px 0 0 var(--foreground)" }}
             >
               {cover && (
                 // eslint-disable-next-line @next/next/no-img-element

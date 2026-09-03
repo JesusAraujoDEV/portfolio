@@ -1,24 +1,19 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import QuickFacts from "@/components/QuickFacts";
 import NowPlaying from "@/components/NowPlaying";
 import FandomPile from "@/components/FandomPile";
 import { useT } from "@/components/LocaleProvider";
+import { staggerContainer, staggerItem } from "@/lib/motion";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-};
-const line = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
+const container = staggerContainer(0.08, 0.05);
+const line = staggerItem;
 
 export default function Interests() {
   const t = useT();
+  const reduce = useReducedMotion();
   const introRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: introRef, offset: ["center center", "end start"] });
   const introOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -33,13 +28,13 @@ export default function Interests() {
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
             variants={container}
-            style={{ opacity: introOpacity, y: introY }}
+            style={reduce ? undefined : { opacity: introOpacity, y: introY }}
             className="will-change-transform"
           >
             <motion.span variants={line} className="block font-mono text-xs uppercase tracking-[0.3em] text-muted">
               {t.interests.eyebrow}
             </motion.span>
-            <motion.h2 variants={line} className="mt-4 max-w-2xl text-4xl leading-[0.95] tracking-tight break-words md:text-6xl">
+            <motion.h2 variants={line} className="mt-4 max-w-2xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.03em] break-words md:text-7xl">
               {t.interests.heading}
             </motion.h2>
             <motion.p variants={line} className="mt-6 max-w-2xl text-foreground/80">

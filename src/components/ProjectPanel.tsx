@@ -3,11 +3,12 @@
 import type { RefObject } from "react";
 import { motion, useMotionValue, type PanInfo } from "framer-motion";
 import { useLocale, useT } from "@/components/LocaleProvider";
+import { LAYOUT_SPRING } from "@/lib/motion";
 import type { Project } from "@/lib/projects";
 
 // Hard-offset "sticker" chrome shared with Shot/ProjectGallery elsewhere on
 // the site, reused here for the tangram panels instead of a plain card.
-const PANEL_SHADOW = { boxShadow: "6px 6px 0 0 var(--foreground)" };
+const PANEL_SHADOW = { boxShadow: "8px 8px 0 0 var(--foreground)" };
 
 export default function ProjectPanel({
   project,
@@ -54,8 +55,8 @@ export default function ProjectPanel({
       dragElastic={0.1}
       dragConstraints={containerRef}
       onDragEnd={handleDragEnd}
-      whileDrag={{ scale: 1.03, zIndex: 30, boxShadow: "10px 10px 0 0 var(--foreground)" }}
-      transition={{ layout: { type: "spring", stiffness: 400, damping: 32 } }}
+      whileDrag={{ scale: 1.03, zIndex: 30, boxShadow: "14px 14px 0 0 var(--foreground)" }}
+      transition={{ layout: LAYOUT_SPRING }}
       className="absolute box-border cursor-grab touch-none p-1.5 active:cursor-grabbing md:p-2"
     >
       <button
@@ -63,7 +64,7 @@ export default function ProjectPanel({
         onClick={onOpen}
         data-cursor={t.cursor.view}
         aria-label={`${t.cursor.view} ${project.name}`}
-        className="relative block h-full w-full overflow-hidden border-2 border-foreground/80 bg-paper text-left"
+        className="relative block h-full w-full overflow-hidden border-[3px] border-foreground bg-paper text-left"
         style={PANEL_SHADOW}
       >
         {cover ? (

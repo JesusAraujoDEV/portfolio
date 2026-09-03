@@ -6,6 +6,10 @@
   --accent: #c5342b;
   --muted: #7a7367;
   --paper: #fbf8f1;
+  /* Brutalist chrome — promoted from inline per-component values so the
+     harsh borders and hard offset shadows are consistent sitewide. */
+  --brutal-border: 2px;
+  --highlight: #f4c542;
 }
 
 @theme inline {
@@ -25,6 +29,7 @@
     --accent: #e0554b;
     --muted: #8f887a;
     --paper: #221e18;
+    --highlight: #e8b93a;
   }
 }
 
@@ -127,4 +132,58 @@ html.cursor-none * {
 
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Brutalist utilities -------------------------------------------------
+   Hard offset shadows (no blur, solid ink) are the signature device. These
+   promote the inline per-component `Npx Npx 0 0` shadows into named steps so
+   they stay uniform and can be scaled from one place. */
+.hard-shadow {
+  box-shadow: 4px 4px 0 0 var(--foreground);
+}
+
+.hard-shadow-lg {
+  box-shadow: 8px 8px 0 0 var(--foreground);
+}
+
+.hard-shadow-xl {
+  box-shadow: 12px 12px 0 0 var(--foreground);
+}
+
+/* Thick harsh border in one token so weight is consistent. */
+.brutal-border {
+  border: var(--brutal-border) solid var(--foreground);
+}
+
+/* Marker-style highlight behind inline text (brutalist accent block). */
+.highlight {
+  background: var(--highlight);
+  color: #201c16;
+  padding: 0.05em 0.28em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* --- Reduced motion ------------------------------------------------------
+   Emil Kowalski's rule: always honor the OS preference. Neutralize the
+   continuous marquee, smooth scroll, and shorten every transition/animation
+   to a near-instant crossfade. Framer Motion is additionally gated per
+   component via useReducedMotion(). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

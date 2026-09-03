@@ -27,7 +27,7 @@ export default function Shot({
       aria-label={`${t.cursor.view} ${alt}`}
       data-cursor={t.cursor.view}
       style={style}
-      className={`group block overflow-hidden border border-foreground/15 ${className}`}
+      className={`group block overflow-hidden border-2 border-foreground ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

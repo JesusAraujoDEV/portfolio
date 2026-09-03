@@ -3,16 +3,10 @@
 import { motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import { useT } from "@/components/LocaleProvider";
+import { staggerContainer, staggerItem } from "@/lib/motion";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-const navContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } },
-};
-const navItem = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
-};
+const navContainer = staggerContainer(0.06, 0.2);
+const navItem = staggerItem;
 
 const links = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jesusaraujodev/" },
@@ -29,14 +23,14 @@ export default function Footer() {
   const t = useT();
 
   return (
-    <footer id="contact" className="border-t border-foreground/10 px-6 py-16 md:px-12">
+    <footer id="contact" className="border-t-2 border-foreground px-6 py-16 md:px-12">
       <div className="mx-auto max-w-6xl">
         <Reveal className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
               {t.footer.eyebrow}
             </span>
-            <h2 className="mt-4 max-w-lg text-4xl leading-[0.95] tracking-tight break-words md:text-5xl">
+            <h2 className="mt-4 max-w-lg text-5xl font-bold uppercase leading-[0.9] tracking-[-0.03em] break-words md:text-6xl">
               {t.footer.heading}
             </h2>
             <a

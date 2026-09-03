@@ -25,13 +25,13 @@ export default function StackWall() {
     <section id="stack" className="overflow-x-clip px-6 py-28 md:px-12 md:py-40">
       <div className="mx-auto max-w-6xl">
         <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">{t.stack.eyebrow}</span>
-        <h2 className="mt-4 max-w-xl text-4xl leading-[0.95] tracking-tight break-words md:text-6xl">
+        <h2 className="mt-4 max-w-xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.03em] break-words md:text-7xl">
           {t.stack.heading}
         </h2>
 
         <div
           ref={containerRef}
-          className="stack-wall relative mt-16 h-[70vh] max-h-[720px] min-h-[420px] w-full touch-none overflow-hidden border border-foreground/15 bg-paper/40"
+          className="stack-wall relative mt-16 h-[70vh] max-h-[720px] min-h-[420px] w-full touch-none overflow-hidden border-[3px] border-foreground bg-paper/40"
         >
           {stackItems.map((item, i) => (
             <div
@@ -41,8 +41,8 @@ export default function StackWall() {
               }}
               onPointerDown={grab(i)}
               data-cursor={t.cursor.go}
-              className={`absolute top-0 left-0 flex cursor-grab touch-none flex-col items-center justify-center gap-1 rounded-full border-2 border-foreground/80 bg-background p-2 text-center will-change-transform active:cursor-grabbing ${item.big ? "stack-sticker-big" : "stack-sticker"}`}
-              style={{ filter: "drop-shadow(4px 4px 0px var(--foreground))" }}
+              className={`absolute top-0 left-0 flex cursor-grab touch-none flex-col items-center justify-center gap-1 rounded-full border-2 border-foreground bg-background p-2 text-center will-change-transform active:cursor-grabbing ${item.big ? "stack-sticker-big" : "stack-sticker"}`}
+              style={{ filter: "drop-shadow(5px 5px 0px var(--foreground))" }}
             >
               {item.icon ? (
                 // eslint-disable-next-line @next/next/no-img-element

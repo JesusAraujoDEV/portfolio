@@ -1,20 +1,21 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import { useLocale, useT } from "@/components/LocaleProvider";
+import { DURATION, EASE } from "@/lib/motion";
 import { experience } from "@/lib/experience";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const timelineItem = {
-  hidden: { opacity: 0, x: -32 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } },
+  hidden: { opacity: 0, x: -24 },
+  show: { opacity: 1, x: 0, transition: { duration: DURATION.entrance, ease: EASE } },
 };
 
 export default function Experience() {
   const { locale } = useLocale();
   const t = useT();
+  const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   // Whole section drifts up and fades as it exits the top of the viewport —
   // same technique as AboutStage, scoped to this section only.
@@ -26,7 +27,7 @@ export default function Experience() {
     <motion.section
       ref={sectionRef}
       id="experience"
-      style={{ y: exitY, opacity: exitOpacity }}
+      style={reduce ? undefined : { y: exitY, opacity: exitOpacity }}
       className="overflow-x-clip px-6 py-28 will-change-transform md:px-12 md:py-40"
     >
       <div className="mx-auto max-w-6xl">
@@ -35,7 +36,7 @@ export default function Experience() {
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted">
               {t.experience.eyebrow}
             </span>
-            <h2 className="mt-4 max-w-xl text-4xl leading-[0.95] tracking-tight break-words md:text-6xl">
+            <h2 className="mt-4 max-w-xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.03em] break-words md:text-7xl">
               {t.experience.heading}
             </h2>
           </div>
@@ -45,7 +46,7 @@ export default function Experience() {
         </Reveal>
 
         <div className="relative mt-16 pl-8">
-          <div className="absolute top-2 bottom-2 left-2 w-px bg-foreground/15" />
+          <div className="absolute top-2 bottom-2 left-2 w-0.5 bg-foreground/40" />
           {experience.map((item, i) => (
             <motion.div
               key={item.org}
@@ -61,7 +62,7 @@ export default function Experience() {
                   <img
                     src={item.logo}
                     alt={item.org}
-                    className="h-14 w-14 shrink-0 rounded-full border border-foreground/15 object-cover md:h-16 md:w-16"
+                    className="h-14 w-14 shrink-0 border-2 border-foreground object-cover md:h-16 md:w-16"
                   />
                 )}
                 <span className="font-mono text-xs uppercase tracking-widest text-accent">

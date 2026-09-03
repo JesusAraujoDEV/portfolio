@@ -69,7 +69,7 @@ export default function FandomMobileItem({ item, containerRef, cursorLabel, onDr
       data-cursor={cursorLabel}
       className="relative w-24 shrink-0 cursor-grab touch-pan-y active:cursor-grabbing"
     >
-      <div className={`group block overflow-hidden border border-foreground/15 ${item.aspect}`}>
+      <div className={`group block overflow-hidden border-2 border-foreground ${item.aspect}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={item.src}
